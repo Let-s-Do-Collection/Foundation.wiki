@@ -28,5 +28,6 @@ ships it inside its own jar (jar-in-jar), and the loader always picks the newest
 | Banner | `banner` | The Completionist Banner every mod gets | [Guide](Banner) |
 | Recipes | `recipe`, `compat` | Recipe unlock book, REI/JEI layout helpers | [Guide](Recipes) |
 | Utilities | `util`, `render`, `text`, `advancement` | Registration, shapes, dyeing, item rendering, triggers … | [Guide](Utilities) |
+| Flammables | `flammable` | Make blocks burn like wood, wool, hay or plants, or with custom fire odds | [Guide](Flammables) |
 
 Coming from Farm & Charm's old helpers? See the [migration table](Migration).
