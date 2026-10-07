@@ -5,6 +5,7 @@
 * [Banner](Banner)
 * [Blocks](Blocks)
 * [Creative Tabs](Creative-Tabs)
+* [Flammables](Flammables)
 * [Food](Food)
 * [HUD Panels](HUD-Panels)
 * [Menus](Menus)
