@@ -53,3 +53,41 @@ public class LasagneBlock extends IngredientEffectFoodBlock {
     }
 }
 ```
+
+## Placeable drinks – `PlaceableDrinkItem`
+
+A drink that can also be placed as a block (cocktails, teas, beer, wine). Since Foundation **1.0.5**.
+
+```java
+public static final RegistrySupplier<Item> LEMONADE = ITEMS.register("lemonade",
+        () -> new PlaceableDrinkItem(LEMONADE_BLOCK.get(), new Item.Properties().food(LEMONADE_FOOD)));
+
+public static final RegistrySupplier<Item> RED_WINE = ITEMS.register("red_wine",
+        () -> new PlaceableDrinkItem(RED_WINE_BLOCK.get(), new Item.Properties())
+                .crouchToPlace()
+                .drinkAnytime()
+                .container(WINE_BOTTLE));
+```
+
+| Option | Effect |
+|---|---|
+| `crouchToPlace()` | only places while crouching, a normal right-click drinks |
+| `drinkAnytime()` | drinkable with a full hunger bar |
+| `container(item)` | item the player gets back, e.g. a bottle or mug |
+
+What it does for you:
+
+- Drink animation; drinks without a food component take 32 ticks.
+- Effects from `FOOD` are applied by eating, effects from `POTION_CONTENTS` are applied as well.
+- When placed into a block with a `StorageBlockEntity`, the item (with all its data) is stored in slot 0.
+- Tooltip with all effects from `FOOD` and `POTION_CONTENTS`, in the vanilla potion style.
+
+Hooks for drinks with their own logic (aged wine, beer quality):
+
+| Method | Override to |
+|---|---|
+| `applyEffects(stack, level, entity)` | apply your own effects; called on the server before the item is used up |
+| `containerFor(stack)` | return a container depending on the stack |
+| `appendHoverText(...)` | call `super` for the effect lines, then add your own |
+
+`EffectTooltips.append(stack, context, tooltip)` gives you the same effect tooltip for any other item.

@@ -28,6 +28,10 @@ ships it inside its own jar (jar-in-jar), and the loader always picks the newest
 | Banner | `banner` | The Completionist Banner every mod gets | [Guide](Banner) |
 | Recipes | `recipe`, `compat` | Recipe unlock book, REI/JEI layout helpers | [Guide](Recipes) |
 | Utilities | `util`, `render`, `text`, `advancement` | Registration, shapes, dyeing, item rendering, triggers … | [Guide](Utilities) |
+| Compostables | `compostable` | Compostable items on Fabric and NeoForge | [Guide](Compostables) |
+| Villager trades | `trade` | Sell and buy trades for emeralds | [Guide](Villager-Trades) |
+| Zombie equipment | `entity.equipment` | Items for spawning zombies, without your own mixin | [Guide](Zombie-Equipment) |
 | Flammables | `flammable` | Make blocks burn like wood, wool, hay or plants, or with custom fire odds | [Guide](Flammables) |
+| Mimic blocks | `block.mimic`, `client.mimic` | Blocks that take on the texture of an applied block or show a stored block | [Guide](Mimic-Blocks) |
 
 Coming from Farm & Charm's old helpers? See the [migration table](Migration).
