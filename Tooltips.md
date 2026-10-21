@@ -32,3 +32,14 @@ TooltipBorder.mark(0xF0FFD700, 0xF0886600); // any gradient (top, bottom), ARGB
 
 Call it while the tooltip is being built (e.g. inside a `ClientTooltipEvent` listener or `appendHoverText`).
 The mark applies to the next tooltip frame only, so nothing needs to be reset.
+
+## Attribute icons
+
+Attribute lines (armor, toughness, knockback resistance, attack damage, attack speed, max health, movement speed) get a small icon in front.
+Works for every item, vanilla and modded, nothing to register. Players can turn it off with `enableAttributeIcons` ([Config](Config)).
+
+Need the icons in your own tooltip lines? `AttributeIcons.apply(lines)` adds them to any list of components.
+
+## Config
+
+`InfoTooltip` lines only show while `showItemInfo` is on in Foundation's config, on top of your own `when(...)` switch. See [Config](Config).

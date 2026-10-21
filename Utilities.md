@@ -36,6 +36,17 @@ DisplayItemRenderer.renderFlat(stack, poseStack, buffers, light, overlay, level,
 DisplayItemRenderer.renderUpright(stack, poseStack, buffers, light, overlay, level, x, y, z, yaw, scale, seed); // standing
 ```
 
+## Wobble – `client.render.WobbleAnimation`
+
+The short wobble of stacks and food, for your own block entity renderers:
+
+```java
+long start = myBlockEntity.getWobbleStart();
+WobbleAnimation.apply(poseStack, level, start, partialTick, WobbleAnimation.seed(pos.asLong()));
+```
+
+Store `level.getGameTime()` as start time on the client when something changes. `isActive(level, start)` tells you whether it still runs (10 ticks), `angle(...)` gives the raw angle, the optional last argument `strength` scales it.
+
 ## Also here
 
 | Class | Use |

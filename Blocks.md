@@ -12,6 +12,34 @@
 | `BerryBushBlock(props, berry[, blossom])` | bush that grows and drops berries, bonemealable |
 | `BonemealableFlowerBlock`, `BonemealableTallFlowerBlock` | flowers that spread when bonemealed |
 | `SinkBlock` | tap + basin with water drip particles |
+| `FruitLeavesBlock` (abstract) | leaves that grow fruit you pick by hand, bonemealable |
+
+## Wobble when stacked or eaten
+
+`StackableBlock`, `StackableEatableBlock` and `FoodBlock` wobble briefly when a piece is added, taken or eaten. Nothing to do: Foundation's own block entity (`foundation:stack`) and renderer handle it.
+For your own renderers see `WobbleAnimation` in [Utilities](Utilities).
+
+## Fruit leaves
+
+```java
+public class AppleLeavesBlock extends FruitLeavesBlock {
+    public static final BooleanProperty CAN_HAVE_APPLES = BooleanProperty.create("can_have_apples");
+    public static final BooleanProperty HAS_APPLES = BooleanProperty.create("has_apples");
+
+    public AppleLeavesBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override protected BooleanProperty canGrowFruitProperty() { return CAN_HAVE_APPLES; }
+    @Override protected BooleanProperty hasFruitProperty() { return HAS_APPLES; }
+    @Override protected Item fruitItem() { return Items.APPLE; }
+    @Override protected double growthChance() { return 0.1; }
+}
+```
+
+The two properties must be static constants of your class. `age` 0–3: 0–1 growing, 2 fruit appears, 3 ripe. Right-click ripe leaves to pick 1–3 fruit, the leaves go back to `age` 1.
+Placed leaves carry fruit with a 30 % chance, bonemeal always makes them fruit-bearing. Fruit only grows at a light level above 9; override `canGrowHere(level, pos)` to change that.
+Pass `persistentByDefault = true` to the second constructor for leaves that never decay.
 
 ## Cake cutters
 
@@ -34,6 +62,8 @@ BlockEntityType.Builder.of((pos, state) -> new CabinetBlockEntity(MyBlockEntitie
 ```
 
 Keep your own block entity type so cabinets in existing worlds keep their items. Sounds are optional.
+
+Own block with a `CabinetBlockEntity`? Implement `ContainerSoundBlock#playSound(level, pos, open)` and the block entity calls it when the first player opens and the last one closes it.
 
 ## Wall decoration
 

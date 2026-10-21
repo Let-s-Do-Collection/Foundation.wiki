@@ -10,7 +10,7 @@ The effects live in the item's `FoodProperties`; Foundation shows them in the to
 |---|---|
 | `EffectFoodItem(props, duration, returnBowl)` | a meal; `returnBowl = true` gives the bowl back |
 | `EffectDrinkItem(props, duration, returnBottle)` | a drink (drinking animation), gives the bottle back |
-| `PlaceableEffectFoodItem(block, props)` | a dish item that can also be placed as a block |
+| `PlaceableEffectFoodItem(block, props)` | a dish item that can also be placed as a block, tooltip ends with "Can be placed" |
 | `TeaJugItem(block, props)` | a placeable jug/teapot with effect tooltip |
 | `FoodBlock(props, maxBites, food)` | a placed dish that is eaten bite by bite |
 
@@ -80,7 +80,7 @@ What it does for you:
 - Drink animation; drinks without a food component take 32 ticks.
 - Effects from `FOOD` are applied by eating, effects from `POTION_CONTENTS` are applied as well.
 - When placed into a block with a `StorageBlockEntity`, the item (with all its data) is stored in slot 0.
-- Tooltip with all effects from `FOOD` and `POTION_CONTENTS`, in the vanilla potion style.
+- Tooltip with all effects from `FOOD` and `POTION_CONTENTS`, in the vanilla potion style, followed by "Can be placed".
 
 Hooks for drinks with their own logic (aged wine, beer quality):
 

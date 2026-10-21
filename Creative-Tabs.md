@@ -33,3 +33,14 @@ CreativeSideTabs.register(TabRegistry.MY_TAB.getKey(),
 
 Each side tab has a title (shown as tooltip), an icon and the same method that fills the tab, so the categories always match the tab contents.
 The first side tab is selected by default; the last selected one is remembered per tab while the game runs.
+
+## Tab tooltips
+
+Give your tab (and its side tabs) a framed tooltip in the style of a rarity:
+
+```java
+CreativeTabTooltips.register(TabRegistry.MY_TAB.getKey(), FoundationRarity.LEGENDARY);
+```
+
+The tab tooltip shows the tab icon, the tab name and `@<modid>` in the rarity's first color. Side tabs get the same frame with their own icon and title.
+Uses the [rarity frame](Rarity#tooltip-frames) of that rarity, so pick one with a frame. Client side only.

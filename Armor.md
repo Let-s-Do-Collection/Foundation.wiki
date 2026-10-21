@@ -25,6 +25,8 @@ ArmorSet.builder("tooltip.mymod.set.chef")
 Every piece can have alternatives. All set items get the classic set tooltip: the set name with the worn pieces, each piece green when worn and grey when missing, and the bonus lighting up once the set is complete.
 Without `bonus` only the pieces are listed. `bonusActive` replaces the "all pieces worn" check, e.g. when two sets share one bonus.
 
+`ArmorSets.find(item)` returns the set an item belongs to, `ArmorSets.all()` lists every registered set. Players can hide the set tooltips with `showArmorSetInfo` ([Config](Config)).
+
 `Wearing.isWearing(entity, item)` checks armor slots and every registered slot provider. Accessory mods hook in with `Wearing.registerSlotProvider((entity, item) -> ...)`, so pieces in a ring or hat slot count too.
 
 ## Custom 3D models

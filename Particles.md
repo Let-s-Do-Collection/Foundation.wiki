@@ -7,6 +7,8 @@ Registered and rendered by Foundation – just spawn them.
 | `SOUP_BUBBLE` | `foundation:soup_bubble` | simple | bubble popping on a surface |
 | `SOUP_COOKING_BUBBLE` | `foundation:soup_cooking_bubble` | simple | bubble rising in a pot |
 | `SOUP_STEAM` | `foundation:soup_steam` | simple | slow rising steam |
+| `COLORED_SOUP_BUBBLE` | `foundation:colored_soup_bubble` | colour | `SOUP_BUBBLE` in any colour (stews, jam …) |
+| `COLORED_SOUP_COOKING_BUBBLE` | `foundation:colored_soup_cooking_bubble` | colour | `SOUP_COOKING_BUBBLE` in any colour |
 | `WATER_DRIP` | `foundation:water_drip` | simple | drop falling from a tap |
 | `WATER_SPLASH` | `foundation:water_splash` | simple | small splash |
 | `COLORED_DRIP` | `foundation:colored_drip` | colour | drop in any colour, hangs, falls and lands (juice from a barrel tap …) |
@@ -14,6 +16,9 @@ Registered and rendered by Foundation – just spawn them.
 | `FEATHER` | `foundation:feather` | colour | feather drifting down |
 | `COLORED_STEAM` | `foundation:colored_steam` | colour | steam in any colour (black smoke from a dying fire …) |
 | `FIREFLY` | `foundation:firefly` | simple | glowing, pulsing firefly |
+| `FLY` | `foundation:fly` | simple | small fly circling around the spawn point (compost, bins, rotten food) |
+| `LEAF` | `foundation:leaf` | simple | `DriftingParticle` leaf, tinted with the biome foliage color |
+| `NEEDLE` | `foundation:needle` | simple | `DriftingParticle` needle, tinted with the evergreen color (spruce, pine) |
 
 ```java
 // simple
@@ -29,7 +34,7 @@ Want a new generic particle? Add it to `FoundationParticles`, register its provi
 
 ## Drifting leaves and fluff
 
-`DriftingParticle` is for particles you bring yourself (own type + textures) that should float out of a block: leaves from hedges or baskets, wool fluff from sheep.
+`LEAF` and `NEEDLE` above are ready to use. `DriftingParticle` is also for particles you bring yourself (own type + textures) that should float out of a block: leaves from hedges or baskets, wool fluff from sheep.
 
 ```java
 // Architectury
@@ -41,6 +46,7 @@ event.registerSpriteSet(MyParticles.HEDGE_LEAF.get(), sprites -> new DriftingPar
 | Style | Looks like |
 |---|---|
 | `LEAF` | tinted with the biome foliage color, spins, stops on the ground |
+| `NEEDLE` | like `LEAF`, tinted with the evergreen foliage color |
 | `FLUFF` | whitish, rocks gently, slides a bit on the ground, translucent |
 
 Profiles: `MotionProfile.LEAF`, `LEAF_RISING` (tossed higher), `FLUFF` – or build your own.

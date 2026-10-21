@@ -57,8 +57,50 @@ Modifiers: `withLines(...)`, `withRows(...)`, `withPlaceholder(texture)`, `withD
 
 ## Config switch
 
-Foundation has no config. Return `List.of()` from `describe` when your mod's "block info" option is off.
+Every panel is switched by **your** mod's config. Return `List.of()` from `describe` when your mod's "block info" option is off.
+Foundation's own config only has `showBlockNotices`, which hides the notices from `BlockNotice.send(...)` (see [Config](Config)).
 
 ## Notices from the server
 
 `BlockInfoOverlay.showNotice(pos, text)` shows a short golden notice at a block, client side. From the server use `BlockNotice.send(serverPlayer, pos, text)`, or `send(serverPlayer, pos, title, lines)` for a title with more lines below.
+
+## Panels for entities
+
+Same idea for mobs and other entities: look at it, get a panel above it.
+
+```java
+public class CowInfoProvider implements EntityInfoProvider {
+    @Override
+    public List<InfoSection> describe(Level level, Entity entity, EntityHitResult hit) {
+        if (!MyConfig.showCowInfo() || !(entity instanceof Cow cow)) {
+            return List.of();
+        }
+        CompoundTag data = EntityInfoSync.poll(cow);
+        return List.of(
+                InfoSection.title(Component.translatable("hud.mymod.cow.milk", data.getInt("milk")).withStyle(ChatFormatting.GRAY)),
+                InfoSection.title(Component.translatable("hud.mymod.cow.hint").withStyle(ChatFormatting.GRAY))
+        );
+    }
+}
+```
+
+```java
+BlockInfoOverlay.registerEntityProvider(new CowInfoProvider());
+```
+
+- The first provider that returns a non-empty list wins, like for blocks.
+- Override `beforeBackground(level, entity)` for a coloured border (`TooltipBorder`).
+- Server data: `EntityInfoSync.registerHandler((level, entity, player, tag) -> ...)` on the server, `EntityInfoSync.poll(entity)` in `describe`.
+  The client asks every 10 ticks, only for entities within 8 blocks. Until the answer arrives `poll` returns an empty tag.
+
+## Screen notices
+
+A notice in the top middle of the screen, not tied to a block:
+
+```java
+BlockInfoOverlay.showScreenNotice(Component.translatable("hud.mymod.timer.done"), List.of());
+BlockInfoOverlay.clearScreenNotice();
+```
+
+It stays for about 2 seconds and fades out. Call `showScreenNotice` again every tick to keep it on screen (e.g. while a timer runs), `clearScreenNotice()` removes it right away.
+Client side only.

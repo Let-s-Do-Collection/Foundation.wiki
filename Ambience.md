@@ -5,7 +5,7 @@
 Every block in the tag `foundation:attracts_fireflies` gets fireflies at night – outdoors, no rain, and only while lit
 (if the block has a `lit` property, or `luminance` for a `LampBlock`).
 
-**Turn it on** (client init). Pass your config switch – Foundation has none:
+**Turn it on** (client init). Pass your mod's config switch, Foundation's config has no firefly option:
 
 ```java
 FireflyAmbience.init(MyConfig::fireflies);

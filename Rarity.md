@@ -12,17 +12,19 @@ Register on the client or common side, it is just a lookup. Items without a rari
 
 ## Built-in rarities
 
-| Rarity | Look | Colors |
-|---|---|---|
-| `COMMON` | solid | `#AAAAAA` |
-| `UNCOMMON` | solid | `#78C878` |
-| `RARE` | solid | `#6EA8D8` |
-| `EPIC` | solid | `#A77BCB` |
-| `MYTHIC` | gradient | `#FFD166` → `#E58B3A` |
-| `LEGENDARY` | gradient | `#DFAE45` → `#FFF0A6` → `#FFF8DC` → `#FFF0A6` → `#DFAE45` |
-| `CELESTIAL` | gradient | `#72C9E8` → `#FFFFFF` → `#B99AFF` |
-| `DIVINE` | gradient | `#FFF8E1` → `#FFD166` → `#E9A4C6` → `#FFF8E1` |
-| `ETERNAL` | animated | `#FFB3B3` → `#FFE29A` → `#B8F2C8` → `#A9D8FF` → `#D6B3FF`, one loop takes 8 seconds |
+| Rarity | Label | Look | Colors | Frame |
+|---|---|---|---|---|
+| `COMMON` | Common | solid | `#C0CCC7` | ✔ |
+| `UNCOMMON` | Uncommon | solid | `#99F189` | ✔ |
+| `RARE` | Rare | solid | `#8DB6DC` | ✔ |
+| `EPIC` | Epic | solid | `#BB75D3` | ✔ |
+| `MYTHIC` | Mythic | gradient | `#FFD166` → `#E58B3A` | – |
+| `LEGENDARY` | Legendary | gradient | `#F7CB58` → `#FFFF80` → `#F7CB58` | ✔ |
+| `CELESTIAL` | Relic | gradient | `#8C8C8C` → `#E6E6E6` → `#8C8C8C` | ✔ |
+| `DIVINE` | Artifact | gradient | `#FFF8E1` → `#FFD166` → `#E9A4C6` → `#FFF8E1` | – |
+| `ETERNAL` | Endless | animated | `#FF4D4D` → `#FFA08A` → `#D42A2A`, one loop takes 8 seconds | ✔ |
+
+The constant names are the ids (`celestial`, `divine`, `eternal`), the label is what players see.
 
 ## Your own rarity
 
@@ -58,3 +60,30 @@ Foundation ships the texts for its nine rarities in English and German. For your
 * The name is recolored letter by letter, bold/italic/etc. of the original name are kept.
 * Animation is time based, so it keeps moving while a tooltip is open and needs nothing from you.
 * The hotbar name uses a mixin (`GuiMixin`) on `Gui#renderSelectedItemName`. If another mod replaces that call, only the hotbar name falls back to the vanilla color, tooltips still work.
+
+## Tooltip frames
+
+Items with a rarity get a framed tooltip: a nine-slice sprite around the tooltip and the item icon next to the name.
+Foundation picks the sprite from the rarity id:
+
+| Id | Sprite |
+|---|---|
+| `"legendary"` | `assets/foundation/textures/gui/sprites/tooltip/legendary.png` |
+| `"mymod:sunset"` | `assets/mymod/textures/gui/sprites/tooltip/sunset.png` |
+
+No sprite → normal tooltip, only the name color changes. Foundation ships frames for all built-in rarities except `MYTHIC` and `DIVINE`.
+
+Your own frame needs a `.png.mcmeta` next to the texture:
+
+```json
+{"gui":{"scaling":{"type":"nine_slice","width":64,"height":74,"border":{"left":12,"top":36,"right":12,"bottom":12}}}}
+```
+
+The frame reaches 12 px around the tooltip, Foundation keeps the tooltip far enough from the screen edge.
+Empty lines become small spacers, a footer line that is repeated (e.g. the mod name) is only shown once.
+
+The same frames are used for creative tab tooltips, see [Creative Tabs](Creative-Tabs#tab-tooltips).
+
+## Config
+
+Players can switch both parts off in Foundation's config ([Config](Config)): `enableRarityColors` (name colors and label) and `enableImprovedTooltips` (frames).
